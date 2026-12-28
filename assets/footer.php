@@ -1,8 +1,8 @@
 <footer>
     <div class="copyright">
-        Copyright &copy; Lyncdigit <?php echo date('Y'); ?>
+        Copyright &copy; Task Management System <?php echo date('Y'); ?>
     </div>
     <div class="lyncdigit">
-        Powered by <a href="https://www.lyncdigit.com" target="_blank">Lyncdigit</a>
+        Designed by <a href="https://connect2sazad.github.io/" target="_blank">connect2sazad</a>
     </div>
 </footer>

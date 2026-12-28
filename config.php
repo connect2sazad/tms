@@ -1,28 +1,63 @@
+
 <?php
 
-    define('DB_HOST', 'localhost'); // host
-    define('DB_USER', 'root'); // username
-    define('DB_PASSWORD', ''); // password
-    define('DB_NAME', 'tms'); // database name
+// Database configuration
+define('DB_HOST', 'localhost');
+define('DB_USER', 'root');
+define('DB_PASSWORD', '');
+define('DB_NAME', 'tms');
 
-    //Connecting to database
-    if($conn = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD)){
+// Connect to MySQL database
+$conn = mysqli_connect(
+    DB_HOST,
+    DB_USER,
+    DB_PASSWORD,
+    DB_NAME
+);
 
-        //connecting to table
-        if(!mysqli_select_db($conn, DB_NAME)){
+// Check database connection
+if ($conn === false) {
+    die("Database connection failed: " . mysqli_connect_error());
+}
 
-            echo "Error in connecting to database - ".mysqli_error($conn); // error message if database not found
+// Set character encoding
+mysqli_set_charset($conn, 'utf8mb4');
 
-        }
+// Define absolute home path
+if (!defined('___ABS_PATH___')) {
+
+    // SQL query
+    $abs_path_query = "
+        SELECT `value`
+        FROM `system`
+        WHERE `variable` = 'dir_home'
+        LIMIT 1
+    ";
+
+    // Execute query
+    $abs_path_run_query = mysqli_query($conn, $abs_path_query);
+
+    // Check query execution
+    if ($abs_path_run_query === false) {
+        die("Query execution failed: " . mysqli_error($conn));
+    }
+
+    // Fetch result
+    $abs_path_fetch = mysqli_fetch_assoc($abs_path_run_query);
+
+    // Check whether directory path exists
+    if ($abs_path_fetch !== null && !empty($abs_path_fetch['value'])) {
+
+        define('___ABS_PATH___', $abs_path_fetch['value']);
+
     } else {
 
-        echo "Error in connection - ".mysqli_error($conn); // error message if host is not connected
+        die("Error: dir_home value not found in system table.");
 
     }
 
-    if(!defined('___ABS_PATH___')){
-        $abs_path_query = "SELECT * FROM `system` WHERE `system`.`variable` = 'dir_home'";
-        $abs_path_run_query = mysqli_query($conn, $abs_path_query);
-        $abs_path_fetch = mysqli_fetch_assoc($abs_path_run_query);
-        define('___ABS_PATH___', $abs_path_fetch['value']);
-    }
+    // Free result memory
+    mysqli_free_result($abs_path_run_query);
+}
+
+?>

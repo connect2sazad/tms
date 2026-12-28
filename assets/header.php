@@ -1,6 +1,6 @@
 <header>
     <div class="header-wrapper">
-        <div>Lyncdigit Labs</div>
+        <div>Task Management System</div>
         <div>
             <?php
             if (isset($_SESSION['tms_userid'])) {

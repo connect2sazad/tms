@@ -22,7 +22,7 @@
 
     $fetch = mysqli_fetch_assoc($run_query);
 
-    if($password == $fetch['password']){
+    if(password_verify($password, $fetch['password'])){
         $query1 = 'UPDATE `users` SET `no_of_logins` = '.(intval($fetch['no_of_logins'])+1).' WHERE `users`.`userid` = "'.$userid.'";';
         $run_query1 = mysqli_query($conn, $query1);
         $_SESSION['tms_userid'] = $userid;

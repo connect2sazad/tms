@@ -127,7 +127,7 @@ section .login-section form input[type=submit]:hover {
   background-color: white;
 }
 section .sidebar {
-  width: 20%;
+  width: 15%;
   height: 100%;
   border-right: 1px solid blue;
 }
@@ -139,19 +139,26 @@ section .sidebar li:hover {
   color: blue;
 }
 section .tms-main-container {
-  width: calc(80% - 60px);
+  width: calc(85% - 60px);
   height: calc(100% - 60px);
   padding: 30px;
   overflow-y: auto;
 }
-section .tms-main-container .task-posts-container {
+section .tms-main-container .inner-container {
+  display: flex;
+  flex-direction: row;
+}
+section .tms-main-container .inner-container .main-container-left {
+  width: 80%;
+}
+section .tms-main-container .inner-container .main-container-left .task-posts-container {
   height: auto;
   width: 100%;
   margin-top: 20px;
   display: flex;
   flex-direction: column;
 }
-section .tms-main-container .task-posts-container .a-task-post-wrapper {
+section .tms-main-container .inner-container .main-container-left .task-posts-container .a-task-post-wrapper {
   padding: 20px;
   width: calc(100% - 40px);
   height: auto;
@@ -160,46 +167,46 @@ section .tms-main-container .task-posts-container .a-task-post-wrapper {
   border-radius: 8px;
   border: 1px solid blue;
 }
-section .tms-main-container .task-posts-container .a-task-post-wrapper:hover {
+section .tms-main-container .inner-container .main-container-left .task-posts-container .a-task-post-wrapper:hover {
   border-color: black;
   color: blue;
 }
-section .tms-main-container .task-posts-container .a-task-post-wrapper .task-post-title {
+section .tms-main-container .inner-container .main-container-left .task-posts-container .a-task-post-wrapper .task-post-title {
   font-size: 18px;
 }
-section .tms-main-container .task-posts-container .a-task-post-wrapper .task-post-description {
+section .tms-main-container .inner-container .main-container-left .task-posts-container .a-task-post-wrapper .task-post-description {
   font-size: 15px;
   text-align: justify;
 }
-section .tms-main-container .task-posts-container .a-task-post-wrapper .status {
+section .tms-main-container .inner-container .main-container-left .task-posts-container .a-task-post-wrapper .status {
   height: auto;
   width: 100%;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
 }
-section .tms-main-container .task-posts-container .form-container {
+section .tms-main-container .inner-container .main-container-left .task-posts-container .form-container {
   height: auto;
   width: calc(100% - 40px);
   padding: 20px;
   border: 1px solid blue;
   border-radius: 8px;
 }
-section .tms-main-container .task-posts-container .form-container .inputs-control {
+section .tms-main-container .inner-container .main-container-left .task-posts-container .form-container .inputs-control {
   width: calc(100% - 40px);
   height: auto;
   display: flex;
   flex-direction: column;
   margin: 20px;
 }
-section .tms-main-container .task-posts-container .form-container .inputs-control label {
+section .tms-main-container .inner-container .main-container-left .task-posts-container .form-container .inputs-control label {
   height: auto;
   width: 100%;
   font-size: 20px;
   margin-bottom: 10px;
 }
-section .tms-main-container .task-posts-container .form-container .inputs-control input,
-section .tms-main-container .task-posts-container .form-container .inputs-control textarea {
+section .tms-main-container .inner-container .main-container-left .task-posts-container .form-container .inputs-control input,
+section .tms-main-container .inner-container .main-container-left .task-posts-container .form-container .inputs-control textarea {
   height: auto;
   padding: 15px;
   width: calc(100% - 30px);
@@ -208,17 +215,16 @@ section .tms-main-container .task-posts-container .form-container .inputs-contro
   font-size: 20px;
   border-radius: 8px;
 }
-section .tms-main-container .task-posts-container .form-container .inputs-control input:focus,
-section .tms-main-container .task-posts-container .form-container .inputs-control textarea:focus {
+section .tms-main-container .inner-container .main-container-left .task-posts-container .form-container .inputs-control input:focus,
+section .tms-main-container .inner-container .main-container-left .task-posts-container .form-container .inputs-control textarea:focus {
   border-color: blue;
 }
-section .tms-main-container .task-posts-container .form-container .inputs-control textarea {
+section .tms-main-container .inner-container .main-container-left .task-posts-container .form-container .inputs-control textarea {
   height: 100px;
   resize: vertical;
 }
-section .tms-main-container .task-posts-container .form-container .inputs-control button {
+section .tms-main-container .inner-container .main-container-left .task-posts-container .form-container .inputs-control button {
   height: 40px;
-  width: -webkit-max-content;
   width: -moz-max-content;
   width: max-content;
   padding: 10px;
@@ -234,24 +240,22 @@ section .tms-main-container .task-posts-container .form-container .inputs-contro
   transition: 0.5s ease-in-out;
   cursor: pointer;
 }
-section .tms-main-container .task-posts-container .form-container .inputs-control button:hover {
+section .tms-main-container .inner-container .main-container-left .task-posts-container .form-container .inputs-control button:hover {
   background-color: blue;
   color: white;
 }
-section .tms-main-container .task-posts-container .form-container .checkbox-control {
+section .tms-main-container .inner-container .main-container-left .task-posts-container .form-container .checkbox-control {
   flex-direction: row;
   align-items: center;
 }
-section .tms-main-container .task-posts-container .form-container .checkbox-control input {
+section .tms-main-container .inner-container .main-container-left .task-posts-container .form-container .checkbox-control input {
   width: 30px;
   height: 30px;
   border-radius: 50%;
 }
-section .tms-main-container .task-posts-container .form-container .checkbox-control label {
-  width: -webkit-max-content;
+section .tms-main-container .inner-container .main-container-left .task-posts-container .form-container .checkbox-control label {
   width: -moz-max-content;
   width: max-content;
-  height: -webkit-max-content;
   height: -moz-max-content;
   height: max-content;
   margin-left: 20px;
@@ -259,52 +263,56 @@ section .tms-main-container .task-posts-container .form-container .checkbox-cont
   align-items: center;
   margin-top: 3px;
 }
-section .tms-main-container .task-posts-container table {
+section .tms-main-container .inner-container .main-container-left .task-posts-container table {
   width: 100%;
   border-collapse: collapse;
 }
-section .tms-main-container .task-posts-container table tr {
+section .tms-main-container .inner-container .main-container-left .task-posts-container table tr {
   text-align: center;
 }
-section .tms-main-container .task-posts-container table tr img {
+section .tms-main-container .inner-container .main-container-left .task-posts-container table tr img {
   width: 200px;
   height: 200px;
   cursor: pointer;
 }
-section .tms-main-container .task-posts-container table th,
-section .tms-main-container .task-posts-container table td {
+section .tms-main-container .inner-container .main-container-left .task-posts-container table th,
+section .tms-main-container .inner-container .main-container-left .task-posts-container table td {
   border: 1px solid blue;
   padding: 15px;
 }
-section .tms-main-container .task-posts-container table th .actions-column,
-section .tms-main-container .task-posts-container table td .actions-column {
+section .tms-main-container .inner-container .main-container-left .task-posts-container table th .actions-column,
+section .tms-main-container .inner-container .main-container-left .task-posts-container table td .actions-column {
   display: flex;
   flex-direction: column;
 }
-section .tms-main-container .task-posts-container table th .actions-column i,
-section .tms-main-container .task-posts-container table td .actions-column i {
+section .tms-main-container .inner-container .main-container-left .task-posts-container table th .actions-column i,
+section .tms-main-container .inner-container .main-container-left .task-posts-container table td .actions-column i {
   color: blue;
   font-size: 25px;
   margin-bottom: 10px;
   cursor: pointer;
 }
-section .tms-main-container .task-posts-container table th .actions-column i:hover,
-section .tms-main-container .task-posts-container table td .actions-column i:hover {
+section .tms-main-container .inner-container .main-container-left .task-posts-container table th .actions-column i:hover,
+section .tms-main-container .inner-container .main-container-left .task-posts-container table td .actions-column i:hover {
   color: rgb(71, 71, 212);
 }
-section .tms-main-container .task-posts-container table th .actions-column .remove-circle,
-section .tms-main-container .task-posts-container table td .actions-column .remove-circle {
+section .tms-main-container .inner-container .main-container-left .task-posts-container table th .actions-column .remove-circle,
+section .tms-main-container .inner-container .main-container-left .task-posts-container table td .actions-column .remove-circle {
   color: red;
 }
-section .tms-main-container .task-posts-container table th .actions-column .remove-circle:hover,
-section .tms-main-container .task-posts-container table td .actions-column .remove-circle:hover {
+section .tms-main-container .inner-container .main-container-left .task-posts-container table th .actions-column .remove-circle:hover,
+section .tms-main-container .inner-container .main-container-left .task-posts-container table td .actions-column .remove-circle:hover {
   color: rgb(204, 47, 47);
 }
-section .tms-main-container .task-posts-container table th .actions-column .edit-square,
-section .tms-main-container .task-posts-container table td .actions-column .edit-square {
+section .tms-main-container .inner-container .main-container-left .task-posts-container table th .actions-column .edit-square,
+section .tms-main-container .inner-container .main-container-left .task-posts-container table td .actions-column .edit-square {
   color: green;
 }
-section .tms-main-container .task-posts-container table th .actions-column .edit-square:hover,
-section .tms-main-container .task-posts-container table td .actions-column .edit-square:hover {
+section .tms-main-container .inner-container .main-container-left .task-posts-container table th .actions-column .edit-square:hover,
+section .tms-main-container .inner-container .main-container-left .task-posts-container table td .actions-column .edit-square:hover {
   color: rgb(56, 153, 56);
+}
+section .tms-main-container .inner-container .main-container-right {
+  width: calc(20% - 60px);
+  padding: 30px;
 }/*# sourceMappingURL=style001.css.map */
